@@ -146,9 +146,9 @@ return {
                     return
                 end
 
-                vim.cmd("botright split")
+                vim.cmd("botright new")
                 vim.cmd("lcd " .. vim.fn.fnameescape(dir))
-                vim.cmd("terminal " .. vim.fn.fnameescape(bin))
+                vim.fn.jobstart({ bin }, { term = true, cwd = dir })
                 vim.cmd("startinsert")
             end, {
                 desc = "Compile + run in terminal (custom stdin)",
